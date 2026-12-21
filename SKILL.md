@@ -56,7 +56,7 @@ Use a short, practical dialogue. Avoid interrogating the user when enough inform
 Load references only as needed:
 
 - Use `references/gpt-image.md` when writing GPT Image prompts or converting to a production-brief style.
-- Use `references/midjourney.md` when writing Midjourney prompts or converting to keyword/parameter style. Every Midjourney prompt must be a self-contained text-to-image prompt: translate observed reference features into text, and omit image links, asset placeholders, reference-dependent wording, and image/style/character reference parameters. This also applies when rewriting existing prompts and giving iteration advice.
+- Use `references/midjourney.md` when writing or converting Midjourney prompts. Default to V9 unless the user specifies another version. Every Midjourney prompt must be a self-contained text-to-image prompt: translate observed reference features into text, and omit image links, asset placeholders, reference-dependent wording, and image/style/character reference parameters. This also applies when rewriting existing prompts and giving iteration advice.
 - Use `references/seedance.md` when writing Seedance video prompts, including reference-material binding, video editing, or extension prompts.
 - Use `references/output-patterns.md` for final answer structure and reusable templates.
 
@@ -73,4 +73,4 @@ Before finalizing, check:
 - Lighting, material, palette, and background are not vague filler.
 - Negative constraints are specific.
 - GPT Image, Midjourney, and Seedance versions are not identical; each follows its platform style.
-- For each Midjourney command, verify that it can be used without attaching reference images and that the complete command is at most 900 characters, including spaces, punctuation, and parameters. See `references/midjourney.md` for the length budget and compression priorities.
+- Check each Midjourney command against the version and length rules in `references/midjourney.md`. Verify that it works standalone, preserves requested lettering and uses compatible parameters.

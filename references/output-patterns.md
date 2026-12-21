@@ -2,7 +2,7 @@
 
 Use these patterns when responding to users. Keep the answer copyable and compact.
 
-For Midjourney, each copyable prompt must be a self-contained text-to-image command and no more than 900 characters in total, including spaces, punctuation, and parameters. Follow the word budget and compression rules in `midjourney.md`. Keep Chinese interpretation and parameter explanations outside the command; omit them when the user asks for English only. Apply these rules to every MJ variant and later revision.
+For Midjourney, write standalone text-to-image commands using the version, length and compression rules in `midjourney.md`. Keep Chinese interpretation and parameter explanations outside the command; omit them when the user asks for English only. Apply these rules to every MJ variant and later revision.
 
 ## Full Prompt Package
 
@@ -19,7 +19,7 @@ For Midjourney, each copyable prompt must be a self-contained text-to-image comm
 
 **Midjourney 版**
 ```text
-[standalone visual description + necessary non-reference parameters; complete command <=900 characters]
+[standalone visual description + necessary non-reference parameters; within the target version budget]
 ```
 
 **Midjourney 中文释义**
@@ -40,7 +40,7 @@ For Midjourney, each copyable prompt must be a self-contained text-to-image comm
 
 ## Minimal Answer
 
-Use when the user asks for direct prompt only. For a Midjourney-only request, return only the MJ command and, unless excluded by the user, its Chinese interpretation; do not add unrequested platform versions. The same standalone and 900-character rules apply.
+Use when the user asks for direct prompt only. For a Midjourney-only request, return only the MJ command and, unless excluded by the user, its Chinese interpretation; do not add unrequested platform versions. The same standalone and version-specific length rules apply.
 
 ````markdown
 **GPT Image**
@@ -86,9 +86,9 @@ Map output problems to prompt edits:
 - 主体被裁切: add complete subject visible, uncropped, full silhouette.
 - 画面太乱: simplify background, remove extra props, clean silhouette.
 - 风格跑偏: reduce secondary styles, name one dominant medium.
-- 文字乱码: add no text/watermark/logo; for Midjourney use `--no text, letters, watermark, logo`.
+- 文字乱码: For desired Midjourney lettering, quote the exact text with straight double quotes and clarify its placement. Only use `--no text, letters, watermark, logo` if all these elements are unwanted.
 - 细节过密: reduce ornaments, prioritize readable shape.
-- 不像参考图: increase preservation language for GPT Image; for Midjourney, refine the subject's defining traits, pose, placement, crop, material, palette, and rendering in words, prioritizing the most important visual differences. Keep the command standalone and within 900 characters; do not recommend image prompts or reference weights.
+- 不像参考图: increase preservation language for GPT Image; for Midjourney, refine the subject's defining traits, pose, placement, crop, material, palette, and rendering in words, prioritizing the most important visual differences. Keep the command standalone and within the target version budget; do not recommend image prompts or reference weights.
 
 ## Example: Game Icon
 
